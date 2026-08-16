@@ -235,6 +235,21 @@
     background:var(--line);
     margin-left:5px;
   }
+  .profile-photo{
+    width:100%;
+    height:260px;
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:14px;
+    border:1px solid var(--line-soft);
+    background:var(--panel-2);
+  }
+  .profile-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:center 20%;
+  }
+  @media (max-width:520px){ .profile-photo{height:200px;} }
   .avatar-row{
     display:flex;
     gap:16px;
@@ -244,12 +259,6 @@
     border:1px solid var(--line-soft);
     border-radius:12px;
     margin-bottom:16px;
-  }
-  .avatar-row img{
-    width:64px; height:64px;
-    border-radius:10px;
-    object-fit:cover;
-    border:1px solid var(--line);
   }
   .avatar-row .name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15.5px;}
   .avatar-row .role{font-size:12.5px; color:var(--muted); margin-top:3px;}
@@ -804,8 +813,10 @@
           <span class="dash-title mono">status.forkan.dev</span>
           <div class="dash-dots"><span></span><span></span><span></span></div>
         </div>
-        <div class="avatar-row">
+        <div class="profile-photo">
           <img src="images/profile.jpg" alt="Portrait of Forkan Hossain">
+        </div>
+        <div class="avatar-row">
           <div>
             <div class="name">Md Forkan Hossain</div>
             <div class="role">Full-Stack WordPress &amp; Shopify Developer</div>
