@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forkan Hossain — WordPress &amp; Shopify Developer, GA4/GTM &amp; GoHighLevel Tracking</title>
+<meta name="description" content="Full-stack WordPress &amp; Shopify developer with 14+ years of experience. GA4, GTM, Facebook CAPI and GoHighLevel tracking that actually converts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1220;
+    --panel:#121b2e;
+    --panel-2:#16213a;
+    --line:#243149;
+    --line-soft:#1c2740;
+    --text:#edeff5;
+    --muted:#93a0b8;
+    --muted-dim:#5f6c85;
+    --gold:#e8b94d;
+    --teal:#4fd1c5;
+    --teal-dim:rgba(79,209,197,0.14);
+    --gold-dim:rgba(232,185,77,0.14);
+    --radius:14px;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  ::selection{background:var(--gold); color:#0b1220;}
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    margin:0;
+    letter-spacing:-0.02em;
+    color:var(--text);
+  }
+  p{margin:0;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  img{max-width:100%; display:block;}
+
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.02em;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  section{padding:120px 0;}
+  @media (max-width:720px){ section{padding:76px 0;} }
+
+  /* background grid texture */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:64px 64px;
+    pointer-events:none;
+    z-index:0;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(11,18,32,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:78px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:17px;
+  }
+  .logo .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 4px var(--teal-dim);
+  }
+  .navlinks{
+    display:flex;
+    gap:34px;
+    font-size:14.5px;
+    color:var(--muted);
+  }
+  .navlinks a{transition:color .15s ease;}
+  .navlinks a:hover{color:var(--text);}
+  .nav-cta{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 20px;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:600;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{
+    background:var(--gold);
+    color:#191204;
+  }
+  .btn-primary:hover{background:#f0c563;}
+  .btn-ghost{
+    border-color:var(--line);
+    color:var(--text);
+    background:transparent;
+  }
+  .btn-ghost:hover{border-color:var(--muted-dim); background:var(--panel-2);}
+  @media (max-width:860px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding-top:88px;
+    padding-bottom:70px;
+    z-index:1;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+  }
+  @media (max-width:960px){ .hero-grid{grid-template-columns:1fr; gap:50px;} }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--teal);
+    background:var(--teal-dim);
+    border:1px solid rgba(79,209,197,0.28);
+    padding:6px 12px;
+    border-radius:100px;
+    margin-bottom:24px;
+  }
+  .eyebrow .pulse{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--teal);
+    animation:pulse 1.8s infinite ease-in-out;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; box-shadow:0 0 0 0 rgba(79,209,197,0.5);}
+    50%{opacity:.6; box-shadow:0 0 0 5px rgba(79,209,197,0);}
+  }
+
+  .hero h1{
+    font-size:clamp(34px, 4.6vw, 56px);
+    font-weight:700;
+    line-height:1.06;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero .lede{
+    margin-top:22px;
+    font-size:17.5px;
+    color:var(--muted);
+    max-width:540px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    margin-top:34px;
+    flex-wrap:wrap;
+  }
+  .hero-meta{
+    display:flex;
+    gap:26px;
+    margin-top:46px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{font-size:13.5px; color:var(--muted-dim);}
+  .hero-meta strong{display:block; color:var(--text); font-size:20px; font-family:'Space Grotesk',sans-serif; font-weight:600;}
+
+  /* dashboard card */
+  .dash{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,0.6);
+  }
+  .dash-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .dash-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .dash-dots span{
+    width:7px; height:7px; border-radius:50%;
+    display:inline-block;
+    background:var(--line);
+    margin-left:5px;
+  }
+  .avatar-row{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    padding:14px;
+    background:var(--panel-2);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    margin-bottom:16px;
+  }
+  .avatar-row img{
+    width:64px; height:64px;
+    border-radius:10px;
+    object-fit:cover;
+    border:1px solid var(--line);
+  }
+  .avatar-row .name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15.5px;}
+  .avatar-row .role{font-size:12.5px; color:var(--muted); margin-top:3px;}
+  .badge-row{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;}
+  .badge{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    padding:3px 8px;
+    border-radius:5px;
+    background:var(--gold-dim);
+    color:var(--gold);
+    border:1px solid rgba(232,185,77,0.3);
+  }
+
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .kpi{
+    background:var(--panel-2);
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+    padding:14px 14px 12px;
+  }
+  .kpi .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--teal);
+  }
+  .kpi .label{
+    font-size:11.5px;
+    color:var(--muted-dim);
+    margin-top:2px;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  .console{
+    margin-top:16px;
+    background:#0b1220;
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+    padding:12px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--teal);
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .console span{color:var(--muted-dim);}
+  .console .ok{color:var(--gold);}
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:clamp(26px,3vw,36px);
+    font-weight:600;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--muted);
+    font-size:16px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  #about{
+    border-top:1px solid var(--line-soft);
+    position:relative;
+    z-index:1;
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr; gap:40px;} }
+  .about-copy p{color:var(--muted); font-size:16px; margin-bottom:18px;}
+  .about-copy strong{color:var(--text);}
+  .why-list{display:flex; flex-direction:column; gap:16px;}
+  .why-item{
+    display:flex;
+    gap:14px;
+    padding:16px;
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+  }
+  .why-item .ico{
+    flex:none;
+    width:34px; height:34px;
+    border-radius:8px;
+    background:var(--teal-dim);
+    color:var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+  }
+  .why-item h4{font-size:14.5px; font-weight:600;}
+  .why-item p{font-size:13.5px; color:var(--muted); margin-top:4px;}
+
+  /* ---------- SERVICES ---------- */
+  #services{position:relative; z-index:1;}
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  @media (max-width:900px){ .service-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    padding:28px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .service-card:hover{border-color:rgba(232,185,77,0.35); transform:translateY(-3px);}
+  .service-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--teal);
+    background:var(--teal-dim);
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:100px;
+    margin-bottom:18px;
+  }
+  .service-card h3{font-size:19px; font-weight:600; margin-bottom:10px;}
+  .service-card p{font-size:14.5px; color:var(--muted); margin-bottom:18px;}
+  .service-card ul li{
+    font-size:13.5px;
+    color:var(--muted);
+    padding-left:18px;
+    position:relative;
+    margin-bottom:9px;
+  }
+  .service-card ul li::before{
+    content:"—";
+    position:absolute; left:0; color:var(--muted-dim);
+  }
+
+  /* ---------- SKILLS ---------- */
+  #skills{
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+    position:relative; z-index:1;
+  }
+  .skills-wrap{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:9px 15px;
+    border-radius:9px;
+    background:var(--panel);
+    transition:all .15s ease;
+  }
+  .chip:hover{color:var(--gold); border-color:rgba(232,185,77,0.4);}
+
+  /* ---------- PORTFOLIO ---------- */
+  #work{position:relative; z-index:1;}
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:26px;
+  }
+  @media (max-width:820px){ .work-grid{grid-template-columns:1fr;} }
+  .work-card{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    overflow:hidden;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .work-card:hover{transform:translateY(-4px); border-color:rgba(79,209,197,0.35);}
+  .work-thumb{
+    aspect-ratio:16/10.5;
+    overflow:hidden;
+    background:#0a0f1a;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .work-thumb img{width:100%; height:100%; object-fit:cover; object-position:top;}
+  .work-body{padding:22px 24px 24px;}
+  .work-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .work-top h3{font-size:18px; font-weight:600;}
+  .work-stack{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--teal);}
+  .work-body p{font-size:14px; color:var(--muted);}
+  .work-tags{display:flex; gap:7px; margin-top:14px; flex-wrap:wrap;}
+  .work-tags span{
+    font-size:10.5px;
+    font-family:'JetBrains Mono',monospace;
+    color:var(--muted-dim);
+    border:1px solid var(--line-soft);
+    padding:3px 8px;
+    border-radius:5px;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  #experience{
+    border-top:1px solid var(--line-soft);
+    position:relative; z-index:1;
+  }
+  .timeline{
+    position:relative;
+    padding-left:32px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-37.5px;
+    top:4px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2px solid var(--gold);
+  }
+  .tl-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--muted-dim);
+    margin-bottom:6px;
+  }
+  .tl-item h3{font-size:18px; font-weight:600;}
+  .tl-item .tl-org{font-size:14px; color:var(--teal); margin-top:2px;}
+  .tl-item p{font-size:14.5px; color:var(--muted); margin-top:10px; max-width:560px;}
+
+  .edu-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  @media (max-width:760px){ .edu-grid{grid-template-columns:1fr;} }
+  .edu-card{
+    border:1px solid var(--line-soft);
+    background:var(--panel);
+    border-radius:12px;
+    padding:20px 22px;
+  }
+  .edu-card .tl-date{margin-bottom:8px;}
+  .edu-card h4{font-size:15px; font-weight:600;}
+  .edu-card p{font-size:13.5px; color:var(--muted); margin-top:4px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  #testimonials{
+    background:var(--panel-2);
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    position:relative; z-index:1;
+  }
+  .t-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  @media (max-width:820px){ .t-grid{grid-template-columns:1fr;} }
+  .t-card{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+    padding:26px;
+  }
+  .t-stars{color:var(--gold); font-size:14px; letter-spacing:2px; margin-bottom:14px;}
+  .t-card p.quote{font-size:15.5px; color:var(--text); font-style:italic; line-height:1.55;}
+  .t-foot{display:flex; align-items:center; justify-content:space-between; margin-top:18px;}
+  .t-foot span{font-size:12.5px; color:var(--muted-dim); font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- CONTACT ---------- */
+  #contact{position:relative; z-index:1;}
+  .contact-panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:64px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-panel::after{
+    content:"";
+    position:absolute;
+    right:-120px; top:-120px;
+    width:320px; height:320px;
+    background:radial-gradient(circle, rgba(232,185,77,0.14), transparent 70%);
+  }
+  @media (max-width:900px){ .contact-panel{grid-template-columns:1fr; padding:40px 28px;} }
+  .contact-left h2{font-size:clamp(26px,3vw,34px); font-weight:600; margin-bottom:16px;}
+  .contact-left p{color:var(--muted); font-size:15.5px; max-width:420px;}
+  .contact-links{margin-top:30px; display:flex; flex-direction:column; gap:14px;}
+  .contact-link{
+    display:flex; align-items:center; gap:12px;
+    font-size:14.5px;
+    color:var(--text);
+    border-bottom:1px solid var(--line-soft);
+    padding-bottom:12px;
+  }
+  .contact-link .k{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--muted-dim);
+    width:80px;
+    flex:none;
+  }
+  .contact-link a{color:var(--teal); transition:color .15s ease;}
+  .contact-link a:hover{color:var(--gold);}
+
+  .avail-card{
+    background:var(--panel-2);
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    padding:26px;
+  }
+  .avail-top{display:flex; align-items:center; gap:10px; margin-bottom:18px;}
+  .avail-top .pulse{width:8px; height:8px; border-radius:50%; background:var(--teal); animation:pulse 1.8s infinite ease-in-out;}
+  .avail-top span{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--teal);}
+  .avail-card h4{font-size:19px; font-weight:600; margin-bottom:10px;}
+  .avail-card p{font-size:14px; color:var(--muted); margin-bottom:22px;}
+
+  /* ---------- CONNECT (social + form) ---------- */
+  #connect{
+    border-top:1px solid var(--line-soft);
+    position:relative; z-index:1;
+  }
+  .connect-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:900px){ .connect-grid{grid-template-columns:1fr; gap:44px;} }
+
+  .social-panel{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:18px;
+    padding:36px;
+    height:100%;
+  }
+  .social-panel h3{font-size:20px; font-weight:600; margin-bottom:10px;}
+  .social-panel > p{font-size:14.5px; color:var(--muted); margin-bottom:28px; max-width:360px;}
+  .social-list{display:flex; flex-direction:column; gap:12px;}
+  .social-link{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    border:1px solid var(--line-soft);
+    background:var(--panel-2);
+    border-radius:11px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .social-link:hover{border-color:rgba(79,209,197,0.4); transform:translateX(3px);}
+  .social-link .sic{
+    flex:none;
+    width:38px; height:38px;
+    border-radius:9px;
+    background:var(--teal-dim);
+    color:var(--teal);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .social-link .sic svg{width:18px; height:18px;}
+  .social-link .st{flex:1;}
+  .social-link .sname{font-size:14.5px; font-weight:600;}
+  .social-link .shandle{font-size:12.5px; color:var(--muted-dim); font-family:'JetBrains Mono',monospace; margin-top:2px;}
+  .social-link .sarrow{color:var(--muted-dim); font-size:15px;}
+
+  .form-panel{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:18px;
+    padding:36px;
+  }
+  .form-panel h3{font-size:20px; font-weight:600; margin-bottom:10px;}
+  .form-panel > p{font-size:14.5px; color:var(--muted); margin-bottom:28px;}
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:16px;
+  }
+  @media (max-width:560px){ .form-row{grid-template-columns:1fr;} }
+  .field{display:flex; flex-direction:column; gap:8px; margin-bottom:16px;}
+  .field label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--muted-dim);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .field input,
+  .field textarea{
+    background:var(--panel-2);
+    border:1px solid var(--line-soft);
+    border-radius:9px;
+    padding:12px 14px;
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    resize:vertical;
+    transition:border-color .15s ease;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder{color:var(--muted-dim);}
+  .field input:focus,
+  .field textarea:focus{
+    outline:none;
+    border-color:var(--teal);
+  }
+  .form-submit{
+    width:100%;
+    justify-content:center;
+    margin-top:6px;
+    border:none;
+    font-family:'Inter',sans-serif;
+  }
+  .form-note{
+    font-size:12px;
+    color:var(--muted-dim);
+    margin-top:14px;
+    text-align:center;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line-soft);
+    padding:36px 0;
+    position:relative; z-index:1;
+  }
+  .footer-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .footer-row p{font-size:13px; color:var(--muted-dim);}
+  .footer-links{display:flex; gap:22px;}
+  .footer-links a{font-size:13px; color:var(--muted); transition:color .15s ease;}
+  .footer-links a:hover{color:var(--gold);}
+
+  /* ---------- BACK TO TOP ---------- */
+  .back-to-top{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:60;
+    width:46px;
+    height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--gold);
+    cursor:pointer;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+    transition:opacity .2s ease, transform .2s ease, border-color .2s ease, background .2s ease, visibility .2s;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,0.6);
+  }
+  .back-to-top svg{width:19px; height:19px;}
+  .back-to-top:hover{border-color:rgba(232,185,77,0.45); background:var(--panel-2);}
+  .back-to-top.visible{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  @media (max-width:720px){
+    .back-to-top{right:16px; bottom:16px; width:42px; height:42px;}
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .pulse{animation:none;}
+  }
+
+  /* focus states */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>Forkan Hossain</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS · 4–8HR RESPONSE</span>
+        <h1>WordPress &amp; Shopify sites that don't just look good — they <span class="accent">track and convert.</span></h1>
+        <p class="lede">I'm Forkan, a full-stack developer with 14+ years building WordPress and Shopify builds, then wiring them with GA4, GTM, Facebook CAPI and GoHighLevel so every dollar of spend is actually accounted for.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View the work</a>
+          <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/~014442a8964693727a" target="_blank" rel="noopener">See Upwork profile ↗</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>100%</strong>Job success</div>
+          <div><strong>122</strong>Jobs completed</div>
+          <div><strong>9,377</strong>Hours logged</div>
+          <div><strong>14+ yrs</strong>Building on the web</div>
+        </div>
+      </div>
+
+      <div class="dash">
+        <div class="dash-top">
+          <span class="dash-title mono">status.forkan.dev</span>
+          <div class="dash-dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="avatar-row">
+          <img src="images/profile.jpg" alt="Portrait of Forkan Hossain">
+          <div>
+            <div class="name">Md Forkan Hossain</div>
+            <div class="role">Full-Stack WordPress &amp; Shopify Developer</div>
+            <div class="badge-row">
+              <span class="badge">TOP RATED</span>
+              <span class="badge">$40/HR</span>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="num">$70K+</div><div class="label">TOTAL EARNED</div></div>
+          <div class="kpi"><div class="num">106</div><div class="label">JOBS COMPLETED</div></div>
+          <div class="kpi"><div class="num">100%</div><div class="label">JOB SUCCESS</div></div>
+          <div class="kpi"><div class="num">GA4</div><div class="label">GTM · CAPI · GHL</div></div>
+        </div>
+        <div class="console mono">
+          <span>$</span> tracking check — <span class="ok">GA4 ✓</span> <span class="ok">GTM ✓</span> <span class="ok">FB CAPI ✓</span> <span class="ok">GoHighLevel ✓</span> — <span>all events firing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="kicker">// about</span>
+        <h2 style="margin-bottom:24px;">The code, not just the config.</h2>
+        <div class="about-copy">
+          <p>I build and fix WordPress and Shopify sites for a living — custom builds and repairs in <strong>Elementor, Divi, Avada and WPBakery</strong> on the WordPress side, and full-stack Shopify setups with custom theme development (Dawn, Impulse, or built from a Figma/PSD file), Liquid customization, and app integration on the commerce side.</p>
+          <p>The other half of what I do is tracking and automation: <strong>GoHighLevel</strong> agency setup and workflows, <strong>GA4 &amp; GTM</strong> event tracking, and Facebook CAPI — so your spend data is accurate and your funnels actually convert, instead of guessing from half-tagged analytics.</p>
+          <p>With a background in <strong>PHP, React/JS, Node.js and REST APIs</strong>, when something breaks I can trace it to the root cause instead of re-configuring plugins until it goes away.</p>
+        </div>
+      </div>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="ico mono">01</div>
+          <div>
+            <h4>Full-time availability</h4>
+            <p>Backup power and internet on hand, so deadlines don't slip on my end.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="ico mono">02</div>
+          <div>
+            <h4>Fast, direct communication</h4>
+            <p>4–8 hour average response time and clear updates, not radio silence between milestones.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="ico mono">03</div>
+          <div>
+            <h4>Agency-licensed tools, no extra cost</h4>
+            <p>Long-term clients get access to my Elementor Pro, Divi, Avada and GoHighLevel sub-account licenses.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="ico mono">04</div>
+          <div>
+            <h4>Verified &amp; vetted</h4>
+            <p>ID verified, phone verified, and a military veteran — reliability isn't just a claim on my profile.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// what I do</span>
+        <h2>Three things, done properly.</h2>
+        <p>Not a generalist agency menu — the specific stack I've spent 14 years getting good at.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <span class="service-tag">WORDPRESS</span>
+          <h3>Builds, fixes &amp; optimization</h3>
+          <p>Custom builds and repairs across the major page builders, tuned for speed and search.</p>
+          <ul>
+            <li>Elementor, Divi, Avada &amp; WPBakery</li>
+            <li>PSD / Figma to pixel-accurate WordPress</li>
+            <li>Speed optimization &amp; Core Web Vitals</li>
+            <li>SEO structure &amp; WooCommerce setup</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <span class="service-tag">SHOPIFY</span>
+          <h3>Full-stack storefronts</h3>
+          <p>Theme development and storefront engineering, not just template swapping.</p>
+          <ul>
+            <li>Custom themes from Dawn, Impulse or PSD/Figma</li>
+            <li>Liquid customization &amp; app integration</li>
+            <li>Checkout &amp; conversion-path fixes</li>
+            <li>Ongoing storefront maintenance</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <span class="service-tag">TRACKING &amp; AUTOMATION</span>
+          <h3>GA4, GTM &amp; GoHighLevel</h3>
+          <p>The layer most agencies skip — accurate data so your ad spend actually tells the truth.</p>
+          <ul>
+            <li>GoHighLevel agency setup &amp; workflows</li>
+            <li>GA4 &amp; GTM event tracking</li>
+            <li>Facebook CAPI implementation</li>
+            <li>CRM &amp; sales-funnel automation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:32px;">
+        <span class="kicker">// stack</span>
+        <h2>Tools I reach for</h2>
+      </div>
+      <div class="skills-wrap">
+        <span class="chip">WordPress Development</span>
+        <span class="chip">WordPress Optimization</span>
+        <span class="chip">PSD to WordPress</span>
+        <span class="chip">WordPress Customization</span>
+        <span class="chip">WordPress Security</span>
+        <span class="chip">WordPress Bug Fixing</span>
+        <span class="chip">WordPress e-Commerce</span>
+        <span class="chip">Shopify Development</span>
+        <span class="chip">Landing Page Design</span>
+        <span class="chip">Google Tag Manager</span>
+        <span class="chip">GA4</span>
+        <span class="chip">Facebook CAPI</span>
+        <span class="chip">GoHighLevel</span>
+        <span class="chip">CRM Automation</span>
+        <span class="chip">Sales Funnel Builder</span>
+        <span class="chip">PHP</span>
+        <span class="chip">React / Node.js</span>
+        <span class="chip">REST APIs</span>
+        <span class="chip">Elementor Pro</span>
+        <span class="chip">Divi &amp; Avada</span>
+        <span class="chip">WPBakery</span>
+        <span class="chip">WooCommerce</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// selected work</span>
+        <h2>Seven builds, seven problems solved.</h2>
+        <p>A sample from the 100+ projects delivered on Upwork — service platforms, lead-gen, e-commerce and content sites.</p>
+      </div>
+      <div class="work-grid">
+
+        <div class="work-card">
+          <div class="work-thumb"><img src="images/project-petcare.jpg" alt="Les Anges Gardiennes pet care website shown on desktop, tablet and mobile"></div>
+          <div class="work-body">
+            <div class="work-top"><h3>Les Anges Gardiennes</h3><span class="work-stack mono">Shopify</span></div>
+            <p>Bilingual pet hotel, grooming &amp; supply storefront — 789-product catalog with service booking, built for the Canadian market.</p>
+            <div class="work-tags"><span>Shopify</span><span>Pet Care</span><span>Booking</span></div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb"><img src="images/project-payments.jpg" alt="Allied Payments high-risk merchant services landing page"></div>
+          <div class="work-body">
+            <div class="work-top"><h3>Allied Payments</h3><span class="work-stack mono">LANDING PAGE</span></div>
+            <p>High-risk merchant services lead-gen page with a same-day application flow, built to convert cold traffic into qualified leads.</p>
+            <div class="work-tags"><span>Elementor</span><span>Lead Gen</span><span>Conversion</span></div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb"><img src="images/project-genealogy.jpg" alt="Family Researcher genealogy services website"></div>
+          <div class="work-body">
+            <div class="work-top"><h3>Family Researcher</h3><span class="work-stack mono">SERVICE SITE</span></div>
+            <p>Italian genealogy &amp; dual-citizenship consultancy — service pages, a guided process timeline, and client testimonials.</p>
+            <div class="work-tags"><span>WordPress</span><span>Content</span><span>SEO</span></div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb"><img src="images/project-rentals.jpg" alt="Dubai holiday rentals website"></div>
+          <div class="work-body">
+            <div class="work-top"><h3>Dubai Vacation Rentals</h3><span class="work-stack mono">DIRECTORY</span></div>
+            <p>Premium holiday-apartment listings across Dubai and Fujairah, organized by neighborhood with responsive property browsing.</p>
+            <div class="work-tags"><span>WordPress</span><span>Listings</span><span>Responsive</span></div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb"><img src="images/project-citfa.jpg" alt="CITFA membership website"></div>
+          <div class="work-body">
+            <div class="work-top"><h3>CITFA</h3><span class="work-stack mono">MEMBERSHIP</span></div>
+            <p>Canadian Indoor Turf Facility Association site — membership tiers, registration forms and benefits, built to sign up operators nationwide.</p>
+            <div class="work-tags"><span>WordPress</span><span>Forms</span><span>Membership</span></div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb"><img src="images/project-thefacts.jpg" alt="theFacts data journalism website"></div>
+          <div class="work-body">
+            <div class="work-top"><h3>theFacts</h3><span class="work-stack mono">PUBLISHING</span></div>
+            <p>A data-journalism outlet publishing chart-driven stories across categories — built for high content volume and fast page loads.</p>
+            <div class="work-tags"><span>WordPress</span><span>Content-heavy</span><span>Performance</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- full-width closing card -->
+      <div class="work-card" style="margin-top:26px;">
+        <div style="display:grid; grid-template-columns:1fr 1.3fr; align-items:stretch;">
+          <div class="work-thumb" style="aspect-ratio:auto; height:100%;"><img src="images/project-moving.jpg" style="height:100%;" alt="Liberty Bell Moving and Storage website"></div>
+          <div class="work-body" style="padding:28px 30px;">
+            <div class="work-top"><h3>Liberty Bell Moving &amp; Storage</h3><span class="work-stack mono">LOCAL SEO</span></div>
+            <p>Long-standing client (Web Developer, Jan 2018 – Aug 2025). Local &amp; long-distance moving company site across Maine, New Hampshire, Florida and North Carolina — location pages, review integration and lead capture built and maintained over seven years.</p>
+            <div class="work-tags"><span>WordPress</span><span>Local SEO</span><span>Long-term maintenance</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// experience</span>
+        <h2>Where the 14 years happened</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date mono">JUNE 2017 — PRESENT</div>
+          <h3>WordPress Developer</h3>
+          <div class="tl-org">PSD to WordPress · Divi &amp; Elementor · cPanel — Upwork</div>
+          <p>Working through Upwork as an independent contractor, converting PSD/Figma designs into pixel-accurate WordPress builds and delivering ongoing development across 100+ completed contracts.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date mono">JANUARY 2018 — AUGUST 2025</div>
+          <h3>Web Developer</h3>
+          <div class="tl-org">Liberty Bell Moving &amp; Storage</div>
+          <p>Seven-year engagement building and maintaining the company's website, keeping it well-optimized and continuously updated as the business grew — proof I stick with long-term work, not just one-off gigs.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date mono">JULY 2013 — JANUARY 2018</div>
+          <h3>Project Manager</h3>
+          <div class="tl-org">TMI</div>
+          <p>Managed website projects for clients end-to-end, primarily responsible for client-facing communication alongside hands-on marketing content review and submission.</p>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="tl-date mono">EDUCATION</div>
+          <h4>Master of Computer Science (MSCS)</h4>
+          <p>Web Application Development, Framework (WDF) — IOS-BISEW</p>
+        </div>
+        <div class="edu-card">
+          <div class="tl-date mono">2016 — 2017</div>
+          <h4>Engineer's Degree, Advanced Web Development</h4>
+          <p>PHP / MySQL — Nexon Tap Solution</p>
+        </div>
+        <div class="edu-card">
+          <div class="tl-date mono">CERTIFICATION</div>
+          <h4>PHP Course</h4>
+          <p>Issued July 2021</p>
+        </div>
+        <div class="edu-card">
+          <div class="tl-date mono">VERIFIED</div>
+          <h4>Upwork Verifications</h4>
+          <p>ID verified · Phone verified · Military veteran</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:40px;">
+        <span class="kicker">// client feedback</span>
+        <h2>What it's like to work together</h2>
+      </div>
+      <div class="t-grid">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="quote">"Forkan did a great job and very quickly. Excellent communication skills, we will be engaging him again."</p>
+          <div class="t-foot"><span>CSS FIXES — CROSS-BROWSER SUPPORT</span></div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="quote">"Always a pleasure working with you. Many thanks!"</p>
+          <div class="t-foot"><span>WORDPRESS CUSTOMIZATION &amp; CONTENT</span></div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="quote">"Fantastic job!"</p>
+          <div class="t-foot"><span>EXPERT WPBAKERY &amp; WORDPRESS DESIGN</span></div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="quote">"Great work. Efficient and professional."</p>
+          <div class="t-foot"><span>WORDPRESS CONTENT WRITER &amp; PUBLISHER</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div class="contact-left">
+          <h2>Let's fix what's not converting.</h2>
+          <p>Send an invite and let's talk about your project — whether that's a new build, a broken tracking setup, or a site that just needs to be faster.</p>
+          <div class="contact-links">
+            <div class="contact-link"><span class="k mono">UPWORK</span><a href="https://www.upwork.com/freelancers/~014442a8964693727a" target="_blank" rel="noopener">upwork.com/freelancers/~014442a8964693727a ↗</a></div>
+            <div class="contact-link"><span class="k mono">RATE</span><span>$40.00 / hour</span></div>
+            <div class="contact-link"><span class="k mono">HOURS</span><span>30+ hrs/week, open to contract-to-hire</span></div>
+          </div>
+        </div>
+        <div class="avail-card">
+          <div class="avail-top"><span class="pulse"></span><span class="mono">CURRENTLY AVAILABLE</span></div>
+          <h4>Start a project</h4>
+          <p>Send an invite on Upwork and I'll usually reply within 4–8 hours with next steps.</p>
+          <a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://www.upwork.com/freelancers/~014442a8964693727a" target="_blank" rel="noopener">Invite on Upwork ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONNECT (social + form) ================= -->
+  <section id="connect">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// get in touch</span>
+        <h2>Two ways to reach me</h2>
+        <p>Find me where you already are, or send the details straight over and I'll follow up personally.</p>
+      </div>
+
+      <div class="connect-grid">
+
+        <!-- SOCIAL -->
+        <div class="social-panel">
+          <h3>Follow &amp; connect</h3>
+          <p>The fastest way to see new work as it ships, or to say hello.</p>
+          <div class="social-list">
+            <a class="social-link" href="https://www.upwork.com/freelancers/~014442a8964693727a" target="_blank" rel="noopener">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-7.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.546-1.405 0-2.543-1.14-2.543-2.546V4.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></span>
+              <span class="st"><span class="sname">Upwork</span><span class="shandle">~014442a8964693727a</span></span>
+              <span class="sarrow">↗</span>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/mdforkanhossain/" target="_blank" rel="noopener">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+              <span class="st"><span class="sname">LinkedIn</span><span class="shandle">/in/mdforkanhossain</span></span>
+              <span class="sarrow">↗</span>
+            </a>
+            <a class="social-link" href="https://github.com/forkanhossain" target="_blank" rel="noopener">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.469-2.38 1.236-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23A11.5 11.5 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.625-5.479 5.921.43.372.823 1.102.823 2.222 0 1.604-.014 2.896-.014 3.29 0 .322.216.696.825.578C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+              <span class="st"><span class="sname">GitHub</span><span class="shandle">/forkanhossain</span></span>
+              <span class="sarrow">↗</span>
+            </a>
+            <a class="social-link" href="mailto:hello@forkanhossain.com">
+              <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg></span>
+              <span class="st"><span class="sname">Email</span><span class="shandle">hello@forkanhossain.com</span></span>
+              <span class="sarrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="form-panel">
+          <h3>Send project details</h3>
+          <p>Fill this in and it'll open a pre-filled email to me — I'll reply within 4–8 hours.</p>
+          <form id="contactForm" action="mailto:hello@forkanhossain.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-name">Name</label>
+                <input id="cf-name" name="Name" type="text" placeholder="Your full name" required>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="Email" type="email" placeholder="you@company.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-whatsapp">WhatsApp number</label>
+                <input id="cf-whatsapp" name="WhatsApp" type="tel" placeholder="+1 555 000 0000">
+              </div>
+              <div class="field">
+                <label for="cf-website">Website</label>
+                <input id="cf-website" name="Website" type="url" placeholder="https://yoursite.com">
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-subject">Subject</label>
+              <input id="cf-subject" name="Subject" type="text" placeholder="What's this about?" required>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="Message" rows="5" placeholder="Tell me about the project, timeline and budget..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Send message</button>
+            <p class="form-note">Submitting opens your email app with these details filled in — nothing is sent from this page directly.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 Md Forkan Hossain. Built with WordPress, Shopify, and a lot of tracking pixels.</p>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  (function(){
+    var btn = document.getElementById('backToTop');
+    var toggle = function(){
+      if (window.scrollY > 480) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+</body>
+</html>
